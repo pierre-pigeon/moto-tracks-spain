@@ -92,6 +92,34 @@ function renderNotes(track) {
   return notes;
 }
 
+function renderLocation(track) {
+  const section = createElement('section', null, 'card location');
+  section.append(createElement('h3', 'Lokalizacja'));
+
+  const location = track.lokalizacja;
+  if (!location?.google_maps) {
+    section.append(createElement('p', 'Brak informacji.', 'muted'));
+    return section;
+  }
+
+  section.append(createElement('p', location.adres));
+  const query = encodeURIComponent(location.google_maps);
+  const map = createElement('iframe', null, 'location-map');
+  map.src = `https://maps.google.com/maps?q=${query}&z=15&output=embed`;
+  map.title = `Mapa toru ${track.nazwa}`;
+  map.loading = 'lazy';
+  map.referrerPolicy = 'no-referrer-when-downgrade';
+  map.allowFullscreen = true;
+
+  const link = createElement('a', 'Otwórz w Google Maps ↗', 'map-link');
+  link.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+
+  section.append(map, link);
+  return section;
+}
+
 function renderTrack(track) {
   panel.replaceChildren();
   panel.setAttribute('aria-labelledby', `tab-${track.id}`);
@@ -108,7 +136,7 @@ function renderTrack(track) {
     grid.append(renderCard(key, title, track[key]));
   }
 
-  panel.append(header, grid, renderNotes(track));
+  panel.append(header, grid, renderLocation(track), renderNotes(track));
 }
 
 function renderComparison(tracks) {

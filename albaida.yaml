@@ -48,3 +48,7 @@ do_ustalenia:
   - Godziny i dostępność w planowanym terminie.
   - Okres ważności ubezpieczenia.
   - Konieczność wcześniejszej rezerwacji.
+
+lokalizacja:
+  adres: Partida La Vega, polígono 33, parcela 10, Albaida, Valencia, Hiszpania
+  google_maps: Circuit d’Albaida, Complex del Motor, Albaida, Valencia, Spain

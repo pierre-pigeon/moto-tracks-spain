@@ -22,3 +22,7 @@ do_ustalenia:
   - Cena treningu i ubezpieczenia.
   - Godziny i dostępność.
   - Numer telefonu.
+
+lokalizacja:
+  adres: Carretera Villena-Yecla km 1,2, 03400 Villena, Alicante, Hiszpania
+  google_maps: MIR Racing Villena Circuit, Villena, Alicante, Spain
