@@ -9,7 +9,11 @@ kamper:
       brak: true
   cena: 15
   jednostka: noc
-motocykl: null
+motocykl:
+  informacje:
+    - tekst: Teren toru jest ogrodzony.
+    - tekst: Możliwość pozostawienia motocykla na noc nie została osobno potwierdzona.
+      brak: true
 trening:
   informacje:
     - tekst: 35 € / dzień
@@ -19,12 +23,16 @@ ubezpieczenie:
     - tekst: 20 €
       wyroznienie: true
     - tekst: Jeśli nie macie własnego ubezpieczenia lub licencji.
+    - tekst: 'Okres ważności ubezpieczenia: brak informacji.'
+      brak: true
     - tekst: 'Trening + ubezpieczenie: 55 €'
       wyroznienie: true
 dostepnosc:
   informacje:
     - tekst: 'Grudzień i styczeń: tylko asfalt, off-road niedostępny.'
     - tekst: 'Godziny i czas sesji: brak informacji.'
+      brak: true
+    - tekst: 'Rezerwacja: brak informacji.'
       brak: true
 kontakt:
   informacje:
@@ -38,3 +46,5 @@ do_ustalenia:
   - Przechowanie motocykla na noc.
   - Cena postoju bez nocowania.
   - Godziny i dostępność w planowanym terminie.
+  - Okres ważności ubezpieczenia.
+  - Konieczność wcześniejszej rezerwacji.

@@ -5,8 +5,7 @@ kamper:
   informacje:
     - tekst: 'Parking na zamkniętym terenie toru: potwierdzony.'
     - tekst: 'Nocowanie w kamperze: zaakceptowane w kontekście rozmowy.'
-    - tekst: 'Rezerwacja nie jest wymagana. Zalecane wcześniejsze zgłoszenie przyjazdu.'
-    - tekst: 'Termin 28–30 grudnia: wstępnie zaakceptowany.'
+    - tekst: Rezerwacja niewymagana. Zalecane wcześniejsze zgłoszenie przyjazdu.
   cena: 20
   jednostka: dzień
 motocykl: null
@@ -24,6 +23,7 @@ ubezpieczenie:
       wyroznienie: true
 dostepnosc:
   informacje:
+    - tekst: 'Termin 28–30 grudnia: wstępnie zaakceptowany.'
     - tekst: 'Godziny treningów i dokładny czas sesji: brak informacji.'
       brak: true
 kontakt:
