@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111827" />
     <title>Moto Tracks Spain</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -16,6 +17,12 @@
         </p>
       </header>
 
+      <details class="overview" id="overview">
+        <summary>Mapa wszystkich torów</summary>
+        <div id="overview-map" aria-label="Mapa orientacyjna torów"></div>
+        <p class="muted overview-caption">Kliknij pinezkę, aby wybrać tor. Położenia orientacyjne; dokładna mapa Google znajduje się w zakładce toru.</p>
+      </details>
+
       <nav class="tabs" role="tablist" aria-label="Wybierz tor"></nav>
       <section class="track-panel" id="track" role="tabpanel">Wczytywanie danych…</section>
 
@@ -25,6 +32,7 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script defer src="app.js"></script>
   </body>
 </html>

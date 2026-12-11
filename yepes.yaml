@@ -48,3 +48,5 @@ do_ustalenia:
 lokalizacja:
   adres: Paraje de Casas Blancas 140, Sucina, Murcia, Hiszpania
   google_maps: Circuito Yepes Motor, Sucina, Murcia, Spain
+  szerokosc_orientacyjna: 37.89
+  dlugosc_orientacyjna: -0.94

@@ -240,3 +240,29 @@ footer {
   border-radius: 10px;
   font-weight: 700;
 }
+
+.overview {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 12px 16px;
+}
+
+.overview summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#overview-map {
+  height: clamp(280px, 45vw, 420px);
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  color: #17233d;
+}
+
+.overview-caption {
+  font-size: .85rem;
+  margin: 8px 0 0;
+}

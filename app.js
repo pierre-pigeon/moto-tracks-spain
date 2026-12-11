@@ -148,8 +148,73 @@ function createTab(track) {
   return button;
 }
 
+function initializeOverview(tracks, selectTrack) {
+  const details = document.querySelector('#overview');
+  const container = document.querySelector('#overview-map');
+  let map;
+  const markers = new Map();
+  let selectedIndex = 0;
+
+  function highlight(index) {
+    selectedIndex = index;
+    markers.forEach((marker, markerIndex) => {
+      marker.setStyle({ fillColor: markerIndex === index ? '#f5a524' : '#dc2626' });
+    });
+  }
+
+  details.addEventListener('toggle', () => {
+    if (!details.open) return;
+    if (map) {
+      map.invalidateSize();
+      return;
+    }
+    if (!window.L) {
+      container.textContent = 'Nie udało się załadować mapy.';
+      return;
+    }
+
+    map = L.map(container, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const bounds = [];
+    tracks.forEach((track, index) => {
+      const lat = track.lokalizacja?.szerokosc_orientacyjna;
+      const lng = track.lokalizacja?.dlugosc_orientacyjna;
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+      const position = [lat, lng];
+      const marker = L.circleMarker(position, {
+        radius: 9,
+        color: '#ffffff',
+        weight: 2,
+        fillOpacity: 1,
+      }).addTo(map);
+      marker.bindTooltip(createElement('span', track.nazwa), {
+        permanent: true,
+        direction: 'right',
+      });
+      marker.on('click', () => selectTrack(index));
+      markers.set(index, marker);
+      bounds.push(position);
+    });
+
+    if (bounds.length) {
+      map.fitBounds(bounds, { padding: [55, 55], maxZoom: 9 });
+    } else {
+      map.setView([40, -4], 5);
+    }
+    highlight(selectedIndex);
+  });
+
+  return highlight;
+}
+
 function initializeTabs(tracks) {
   const tabs = tracks.map(createTab);
+  const highlightMarker = initializeOverview(tracks, (index) => activate(index, true));
 
   function activate(index, updateUrl = false, focus = false) {
     tabs.forEach((button, tabIndex) => {
@@ -158,6 +223,7 @@ function initializeTabs(tracks) {
       button.tabIndex = selected ? 0 : -1;
     });
     renderTrack(tracks[index]);
+    highlightMarker(index);
     if (focus) tabs[index].focus();
 
     if (updateUrl) {

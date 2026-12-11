@@ -9,3 +9,5 @@ Lokalnie: `python3 -m http.server 8000`, następnie http://localhost:8000. Parse
 ### Lokalizacja
 
 W pliku YAML toru ustaw `lokalizacja.adres` oraz `lokalizacja.google_maps` (nazwa i miejscowość do wyszukania w Google Maps). Mapa i link generują się automatycznie.
+
+Mapa zbiorcza korzysta z Leaflet i OpenStreetMap, ładuje się po rozwinięciu. Współrzędne w YAML są orientacyjne, nie są zweryfikowanymi współrzędnymi wjazdów na tory. Szczegółowe mapy Google pozostają bez zmian.

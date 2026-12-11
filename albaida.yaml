@@ -52,3 +52,5 @@ do_ustalenia:
 lokalizacja:
   adres: Partida La Vega, polígono 33, parcela 10, Albaida, Valencia, Hiszpania
   google_maps: Circuit d’Albaida, Complex del Motor, Albaida, Valencia, Spain
+  szerokosc_orientacyjna: 38.84
+  dlugosc_orientacyjna: -0.52

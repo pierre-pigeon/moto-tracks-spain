@@ -26,3 +26,5 @@ do_ustalenia:
 lokalizacja:
   adres: Carretera Villena-Yecla km 1,2, 03400 Villena, Alicante, Hiszpania
   google_maps: MIR Racing Villena Circuit, Villena, Alicante, Spain
+  szerokosc_orientacyjna: 38.64
+  dlugosc_orientacyjna: -0.87
