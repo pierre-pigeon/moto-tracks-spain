@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Moto Tracks Spain</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #151d30;
+      --panel-2: #1c2740;
+      --text: #eef2ff;
+      --muted: #a6b1c7;
+      --line: #2b3852;
+      --accent: #f5a524;
+      --green: #75d6a0;
+      --yellow: #f4c66a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #17233d 0, var(--bg) 55%);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wrap { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 48px 0 64px; }
+    header { margin-bottom: 28px; }
+    .eyebrow {
+      color: var(--accent); font-size: .75rem; font-weight: 800;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; }
+    .intro { color: var(--muted); max-width: 680px; margin: 12px 0 0; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 18px;
+      border-bottom: 1px solid var(--line); padding-bottom: 16px;
+    }
+    .tab {
+      border: 1px solid var(--line); background: #121a2b; color: var(--muted);
+      padding: 10px 18px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-weight: 700; transition: .18s ease;
+    }
+    .tab:hover { border-color: var(--accent); color: var(--text); }
+    .tab[aria-selected="true"] {
+      background: var(--accent); color: #1a1a1a; border-color: var(--accent);
+    }
+    .track-panel {
+      background: rgba(21, 29, 48, .94); border: 1px solid var(--line);
+      border-radius: 20px; padding: clamp(20px, 4vw, 34px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+    }
+    .track-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    h2 { margin: 0; font-size: 1.8rem; }
+    .track-subtitle { color: var(--muted); margin: 4px 0 0; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px;
+      border-radius: 999px; background: rgba(117,214,160,.12);
+      color: var(--green); font-size: .82rem; font-weight: 750;
+    }
+    .status.warning { background: rgba(244,198,106,.12); color: var(--yellow); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px;
+    }
+    .card h3 {
+      margin: 0 0 12px; font-size: .83rem; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .card p { margin: 7px 0; }
+    .muted { color: var(--muted); }
+    a { color: #f7bd59; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cost-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .cost-table th, .cost-table td {
+      padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left;
+    }
+    .cost-table th { color: var(--muted); font-size: .85rem; font-weight: 650; }
+    .notes {
+      margin-top: 20px; padding: 16px 18px; border-left: 3px solid var(--accent);
+      background: rgba(245,165,36,.08); border-radius: 0 12px 12px 0;
+    }
+    .notes h3 { margin: 0 0 8px; font-size: 1rem; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 5px 0; }
+    .contact { display: inline-block; margin-top: 8px; font-weight: 750; }
+    footer { color: var(--muted); font-size: .85rem; margin-top: 22px; }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 22px, 1040px); padding-top: 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .tab { flex: 1 1 calc(50% - 10px); }
+      .track-panel { border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Motocyklowa podróż · Hiszpania</div>
+      <h1>Moto Tracks Spain</h1>
+      <p class="intro">Zebrane informacje o torach, treningach, noclegu kamperem i przechowywaniu motocykla. Wybierz tor, aby zobaczyć szczegóły.</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Wybierz tor">
+      <button class="tab" id="tab-albaida" role="tab" aria-controls="panel-albaida" aria-selected="true">Albaida</button>
+      <button class="tab" id="tab-yepes" role="tab" aria-controls="panel-yepes" aria-selected="false">Yepes</button>
+      <button class="tab" id="tab-fortuna" role="tab" aria-controls="panel-fortuna" aria-selected="false">Fortuna</button>
+      <button class="tab" id="tab-mir" role="tab" aria-controls="panel-mir" aria-selected="false">Mir Racing</button>
+    </nav>
+
+    <section class="track-panel" id="panel-albaida" role="tabpanel" aria-labelledby="tab-albaida">
+      <div class="track-head">
+        <div>
+          <h2>Albaida</h2>
+          <p class="track-subtitle">Tor asfaltowy i strefa off-road</p>
+          <a class="contact" href="tel:+34667508669">+34 667 50 86 69</a>
+        </div>
+        <span class="status">Kamper na terenie toru</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Kontakt</h3>
+          <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/circuitoalbaida" target="_blank" rel="noopener">@circuitoalbaida ↗</a></p>
+          <p><strong>Telefon:</strong><br><a href="tel:+34667508669">+34 667 50 86 69</a></p>
+        </article>
+        <article class="card">
+          <h3>Kamper i nocleg</h3>
+          <p><strong>15 € / noc</strong></p>
+          <p>Możliwość przenocowania kamperem na terenie toru. Teren jest ogrodzony.</p>
+        </article>
+        <article class="card">
+          <h3>Trening i ubezpieczenie</h3>
+          <p><strong>Trening: 35 € / dzień</strong></p>
+          <p><strong>Ubezpieczenie: 20 €</strong></p>
+          <p class="muted">Dodatkowe ubezpieczenie wymagane, jeśli nie posiadacie własnego ubezpieczenia lub licencji.</p>
+        </article>
+        <article class="card">
+          <h3>Dostępność toru</h3>
+          <p>W grudniu i styczniu strefa off-road jest niedostępna.</p>
+          <p>Można korzystać wyłącznie z toru asfaltowego.</p>
+        </article>
+      </div>
+      <div class="notes">
+        <h3>Do ustalenia</h3>
+        <ul><li>Czy motocykl można bezpiecznie zostawić na noc na terenie obiektu?</li><li>Czy opłata 15 € dotyczy również postoju kampera bez nocowania?</li></ul>
+      </div>
+    </section>
+
+    <section class="track-panel" id="panel-yepes" role="tabpanel" aria-labelledby="tab-yepes" hidden>
+      <div class="track-head">
+        <div>
+          <h2>Yepes</h2>
+          <p class="track-subtitle">Parking kampera na terenie obiektu</p>
+          <a class="contact" href="tel:+34649208456">+34 649 20 84 56</a>
+        </div>
+        <span class="status">Kamper na terenie toru</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Kontakt</h3>
+          <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/circuitoyepesmotor" target="_blank" rel="noopener">@circuitoyepesmotor ↗</a></p>
+          <p><strong>Telefon:</strong><br><a href="tel:+34649208456">+34 649 20 84 56</a></p>
+        </article>
+        <article class="card">
+          <h3>Kamper i parking</h3>
+          <p><strong>20 € / dzień</strong></p>
+          <p>Można zaparkować kampera na terenie toru. Teren jest zamknięty i ogrodzony.</p>
+        </article>
+        <article class="card">
+          <h3>Trening</h3>
+          <p class="muted">Brak informacji o cenie treningów.</p>
+        </article>
+        <article class="card">
+          <h3>Ubezpieczenie i motocykl</h3>
+          <p class="muted">Brak informacji o ubezpieczeniu oraz możliwości pozostawienia motocykla na noc.</p>
+        </article>
+      </div>
+      <div class="notes">
+        <h3>Do ustalenia</h3>
+        <ul><li>Ceny treningów i ewentualnego ubezpieczenia.</li><li>Czy można zostawić motocykl na noc i czy jest dostępne bezpieczne miejsce.</li></ul>
+      </div>
+    </section>
+
+    <section class="track-panel" id="panel-fortuna" role="tabpanel" aria-labelledby="tab-fortuna" hidden>
+      <div class="track-head">
+        <div>
+          <h2>Fortuna</h2>
+          <p class="track-subtitle">Nocleg kamperem na prywatnej działce obok toru</p>
+          <a class="contact" href="https://wa.me/34653790002" target="_blank" rel="noopener">WhatsApp: +34 653 79 00 02 ↗</a>
+        </div>
+        <span class="status">Bezpłatny nocleg kampera</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Kontakt</h3>
+          <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/circuito_fortunamotorsport" target="_blank" rel="noopener">@circuito_fortunamotorsport ↗</a></p>
+          <p><strong>Telefon / WhatsApp:</strong><br><a href="tel:+34653790002">+34 653 79 00 02</a></p>
+          <p class="muted">Właścicielka rekomenduje WhatsApp jako najszybszą formę kontaktu.</p>
+        </article>
+        <article class="card">
+          <h3>Kamper i nocleg</h3>
+          <p><strong>Bezpłatnie</strong></p>
+          <p>Kamper można zaparkować na prywatnym terenie właścicielki, tuż poza torem. Nie można nocować wewnątrz toru.</p>
+          <p>Właścicielka mieszka na terenie obiektu.</p>
+        </article>
+        <article class="card">
+          <h3>Motocykl na noc</h3>
+          <p><strong>Dolne boksy: bezpłatnie</strong></p>
+          <p>Boksy są otwarte, nie są zamykane.</p>
+          <p><strong>Zamykany garaż: 5 € / noc</strong></p>
+        </article>
+        <article class="card">
+          <h3>Trening i godziny</h3>
+          <p>Informacje o treningach, układzie toru i godzinach otwarcia są publikowane co tydzień na Instagramie.</p>
+          <p class="muted">Brak stałego cennika w otrzymanej wiadomości.</p>
+        </article>
+      </div>
+      <div class="notes">
+        <h3>Wiadomość od właścicielki</h3>
+        <p>Można rozbić obóz na jej prywatnej działce obok toru bez opłat. Motocykl można zostawić w dolnych boksach bezpłatnie albo skorzystać z zamykanego garażu za 5 € za noc.</p>
+        <p><strong>Do ustalenia:</strong> potwierdzić harmonogram, cenę treningów i dostępność w planowanym terminie.</p>
+      </div>
+    </section>
+
+    <section class="track-panel" id="panel-mir" role="tabpanel" aria-labelledby="tab-mir" hidden>
+      <div class="track-head">
+        <div>
+          <h2>Mir Racing</h2>
+          <p class="track-subtitle">Oczekuje na uzupełnienie informacji</p>
+          <a class="contact" href="https://www.instagram.com/mirracingcircuit" target="_blank" rel="noopener">Instagram: @mirracingcircuit ↗</a>
+        </div>
+        <span class="status warning">Brak informacji</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Kontakt</h3>
+          <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/mirracingcircuit" target="_blank" rel="noopener">@mirracingcircuit ↗</a></p>
+          <p class="muted">Numer telefonu nie został podany.</p>
+        </article>
+        <article class="card">
+          <h3>Kamper i nocleg</h3>
+          <p class="muted">Brak informacji o możliwości nocowania kamperem i cenie postoju.</p>
+        </article>
+        <article class="card">
+          <h3>Trening i ubezpieczenie</h3>
+          <p class="muted">Brak informacji o cenach treningów i wymaganym ubezpieczeniu.</p>
+        </article>
+        <article class="card">
+          <h3>Motocykl</h3>
+          <p class="muted">Brak informacji o możliwości pozostawienia motocykla na noc.</p>
+        </article>
+      </div>
+      <div class="notes">
+        <h3>Do ustalenia</h3>
+        <ul><li>Możliwość nocowania kamperem i koszt postoju.</li><li>Czy parking jest ogrodzony lub strzeżony.</li><li>Ceny treningów i ubezpieczenia.</li><li>Możliwość przechowania motocykla na noc.</li></ul>
+      </div>
+    </section>
+
+    <section class="track-panel" style="margin-top:18px">
+      <h2 style="font-size:1.25rem">Porównanie kosztu postoju kampera</h2>
+      <table class="cost-table">
+        <thead><tr><th>Tor</th><th>Stawka</th><th>2 noce / dni</th><th>3 noce / dni</th></tr></thead>
+        <tbody>
+          <tr><td>Albaida</td><td>15 € / noc</td><td>30 €</td><td>45 €</td></tr>
+          <tr><td>Yepes</td><td>20 € / dzień</td><td>40 €</td><td>60 €</td></tr>
+          <tr><td>Fortuna</td><td>Bezpłatnie</td><td>0 €</td><td>0 €</td></tr>
+          <tr><td>Mir Racing</td><td>Brak danych</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="font-size:.85rem">Porównanie nie obejmuje treningów, ubezpieczenia ani ewentualnego garażu. Albaida podaje stawkę za noc, a Yepes za dzień.</p>
+    </section>
+
+    <footer>
+      Zestawienie na podstawie wiadomości otrzymanych od torów. Przed wyjazdem potwierdź aktualne ceny, dostępność i zasady na konkretny termin.
+    </footer>
+  </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+    function activateTab(tab, moveFocus = false) {
+      const panelId = tab.getAttribute('aria-controls');
+      tabs.forEach(item => item.setAttribute('aria-selected', String(item === tab)));
+      panels.forEach(panel => panel.hidden = panel.id !== panelId);
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', event => {
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      });
+    });
+  </script>
+</body>
+</html>
