@@ -4,8 +4,9 @@ ostrzezenie: false
 kamper:
   informacje:
     - tekst: 'Parking na zamkniętym terenie toru: potwierdzony.'
-    - tekst: 'Nocowanie w kamperze: do potwierdzenia.'
-      brak: true
+    - tekst: 'Nocowanie w kamperze: zaakceptowane w kontekście rozmowy.'
+    - tekst: 'Rezerwacja nie jest wymagana. Zalecane wcześniejsze zgłoszenie przyjazdu.'
+    - tekst: 'Termin 28–30 grudnia: wstępnie zaakceptowany.'
   cena: 20
   jednostka: dzień
 motocykl: null
@@ -23,7 +24,7 @@ ubezpieczenie:
       wyroznienie: true
 dostepnosc:
   informacje:
-    - tekst: 'Godziny, czas sesji i dostępność toru: brak informacji.'
+    - tekst: 'Godziny treningów i dokładny czas sesji: brak informacji.'
       brak: true
 kontakt:
   informacje:
@@ -34,7 +35,6 @@ kontakt:
       link: tel:+34649208456
       etykieta: 'Telefon:'
 do_ustalenia:
-  - Nocowanie w kamperze.
   - Przechowanie motocykla na noc.
-  - Godziny, czas sesji i dostępność.
+  - Godziny treningów i dokładny czas sesji.
   - Warunki ubezpieczenia.
