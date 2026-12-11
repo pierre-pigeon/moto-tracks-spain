@@ -166,24 +166,6 @@ a:hover {
   text-decoration: underline;
 }
 
-.cost-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
-
-.cost-table th, .cost-table td {
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
-
-.cost-table th {
-  color: var(--muted);
-  font-size: .85rem;
-  font-weight: 650;
-}
-
 .notes {
   margin-top: 20px;
   padding: 16px 18px;

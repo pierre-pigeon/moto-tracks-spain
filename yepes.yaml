@@ -8,7 +8,11 @@ kamper:
     - tekst: Rezerwacja niewymagana. Zalecane wcześniejsze zgłoszenie przyjazdu.
   cena: 20
   jednostka: dzień
-motocykl: null
+motocykl:
+  informacje:
+    - tekst: 'Pozostawienie motocykla na noc na zamkniętym parkingu wynika z kontekstu rozmowy.'
+    - tekst: 'Dodatkowa opłata i dostępność zamykanego garażu: brak informacji.'
+      brak: true
 trening:
   informacje:
     - tekst: 50 € / dzień
@@ -24,6 +28,7 @@ ubezpieczenie:
 dostepnosc:
   informacje:
     - tekst: 'Termin 28–30 grudnia: wstępnie zaakceptowany.'
+    - tekst: 'Według oficjalnej strony standardowe dni otwarcia to środa–niedziela. Treningi 28–29 grudnia (poniedziałek i wtorek) wymagają potwierdzenia.'
     - tekst: 'Godziny treningów i dokładny czas sesji: brak informacji.'
       brak: true
 kontakt:
@@ -35,7 +40,8 @@ kontakt:
       link: tel:+34649208456
       etykieta: 'Telefon:'
 do_ustalenia:
-  - Przechowanie motocykla na noc.
+  - Ewentualna dodatkowa opłata za motocykl i dostępność zamykanego garażu.
+  - Możliwość treningów 28–29 grudnia.
   - Godziny treningów i dokładny czas sesji.
   - Warunki ubezpieczenia.
 

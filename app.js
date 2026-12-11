@@ -136,22 +136,7 @@ function renderTrack(track) {
     grid.append(renderCard(key, title, track[key]));
   }
 
-  panel.append(header, grid, renderLocation(track), renderNotes(track));
-}
-
-function renderComparison(tracks) {
-  const tableBody = document.querySelector('.cost-table tbody');
-  for (const track of tracks) {
-    const row = createElement('tr');
-    const parking = track.kamper;
-    const totals = [2, 3].map((days) =>
-      parking?.cena == null ? '—' : `${days * parking.cena} €`,
-    );
-    for (const value of [track.nazwa, formatRate(parking), ...totals]) {
-      row.append(createElement('td', value));
-    }
-    tableBody.append(row);
-  }
+  panel.append(header, grid, renderNotes(track), renderLocation(track));
 }
 
 function createTab(track) {
@@ -215,7 +200,6 @@ function initializeTabs(tracks) {
     };
   });
 
-  renderComparison(tracks);
   restoreFromUrl();
   window.addEventListener('popstate', restoreFromUrl);
 }
