@@ -152,6 +152,13 @@ function initializeOverview(tracks, selectTrack) {
   const details = document.querySelector('#overview');
   const container = document.querySelector('#overview-map');
   let map;
+  // Fallback for older YAML files already deployed on GitHub Pages.
+  const fallbackPositions = {
+    albaida: [38.84, -0.52],
+    yepes: [37.89, -0.94],
+    fortuna: [38.18, -1.13],
+    mir: [38.64, -0.87],
+  };
   const markers = new Map();
   let selectedIndex = 0;
 
@@ -181,8 +188,9 @@ function initializeOverview(tracks, selectTrack) {
 
     const bounds = [];
     tracks.forEach((track, index) => {
-      const lat = track.lokalizacja?.szerokosc_orientacyjna;
-      const lng = track.lokalizacja?.dlugosc_orientacyjna;
+      const fallback = fallbackPositions[track.id];
+      const lat = Number(track.lokalizacja?.szerokosc_orientacyjna ?? fallback?.[0]);
+      const lng = Number(track.lokalizacja?.dlugosc_orientacyjna ?? fallback?.[1]);
       if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
 
       const position = [lat, lng];
