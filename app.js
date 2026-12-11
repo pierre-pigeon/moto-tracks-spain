@@ -158,7 +158,7 @@ function initializeOverview(tracks, selectTrack) {
   function highlight(index) {
     selectedIndex = index;
     markers.forEach((marker, markerIndex) => {
-      marker.setStyle({ fillColor: markerIndex === index ? '#f5a524' : '#dc2626' });
+      marker.setStyle({ fillColor: markerIndex === index ? '#A855F7' : '#7047EB' });
     });
   }
 
