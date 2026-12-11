@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <title>Moto Tracks Spain</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#111827" name="theme-color"/>
+<title>Moto Tracks Spain</title>
+<style>
     :root {
       color-scheme: dark;
       --bg: #0b1020;
@@ -99,189 +100,100 @@
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <h1>Moto Tracks Spain</h1>
-      <p class="intro">Zebrane informacje o torach, treningach, noclegu kamperem i przechowywaniu motocykla. Wybierz tor, aby zobaczyć szczegóły.</p>
-    </header>
+<main class="wrap">
+<header>
+<h1>Moto Tracks Spain</h1>
+<p class="intro">Zebrane informacje o torach, treningach, noclegu kamperem i przechowywaniu motocykla. Wybierz tor, aby zobaczyć szczegóły.</p>
+</header>
+<nav aria-label="Wybierz tor" class="tabs" role="tablist">
+<button aria-controls="panel-albaida" aria-selected="true" class="tab" id="tab-albaida" role="tab">Albaida</button>
+<button aria-controls="panel-yepes" aria-selected="false" class="tab" id="tab-yepes" role="tab">Yepes</button>
+<button aria-controls="panel-fortuna" aria-selected="false" class="tab" id="tab-fortuna" role="tab">Fortuna</button>
+<button aria-controls="panel-mir" aria-selected="false" class="tab" id="tab-mir" role="tab">Mir Racing</button>
+</nav>
+<section aria-labelledby="tab-albaida" class="track-panel" id="panel-albaida" role="tabpanel">
+<div class="track-head">
+<div>
+<h2>Albaida</h2>
 
-    <nav class="tabs" role="tablist" aria-label="Wybierz tor">
-      <button class="tab" id="tab-albaida" role="tab" aria-controls="panel-albaida" aria-selected="true">Albaida</button>
-      <button class="tab" id="tab-yepes" role="tab" aria-controls="panel-yepes" aria-selected="false">Yepes</button>
-      <button class="tab" id="tab-fortuna" role="tab" aria-controls="panel-fortuna" aria-selected="false">Fortuna</button>
-      <button class="tab" id="tab-mir" role="tab" aria-controls="panel-mir" aria-selected="false">Mir Racing</button>
-    </nav>
 
-    <section class="track-panel" id="panel-albaida" role="tabpanel" aria-labelledby="tab-albaida">
-      <div class="track-head">
-        <div>
-          <h2>Albaida</h2>
-          <p class="track-subtitle">Tor asfaltowy i strefa off-road</p>
-          <a class="contact" href="tel:+34667508669">+34 667 50 86 69</a>
-        </div>
-        <span class="status">Kamper na terenie toru</span>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <h3>Kontakt</h3>
-          <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/circuitoalbaida" target="_blank" rel="noopener">@circuitoalbaida ↗</a></p>
-          <p><strong>Telefon:</strong><br><a href="tel:+34667508669">+34 667 50 86 69</a></p>
-        </article>
-        <article class="card">
-          <h3>Kamper i nocleg</h3>
-          <p><strong>15 € / noc</strong></p>
-          <p>Możliwość przenocowania kamperem na terenie toru. Teren jest ogrodzony.</p>
-        </article>
-        <article class="card">
-          <h3>Trening i ubezpieczenie</h3>
-          <p><strong>Trening: 35 € / dzień</strong></p>
-          <p><strong>Ubezpieczenie: 20 €</strong></p>
-          <p class="muted">Dodatkowe ubezpieczenie wymagane, jeśli nie posiadacie własnego ubezpieczenia lub licencji.</p>
-        </article>
-        <article class="card">
-          <h3>Dostępność toru</h3>
-          <p>W grudniu i styczniu strefa off-road jest niedostępna.</p>
-          <p>Można korzystać wyłącznie z toru asfaltowego.</p>
-        </article>
-      </div>
-      <div class="notes">
-        <h3>Do ustalenia</h3>
-        <ul><li>Czy motocykl można bezpiecznie zostawić na noc na terenie obiektu?</li><li>Czy opłata 15 € dotyczy również postoju kampera bez nocowania?</li></ul>
-      </div>
-    </section>
+</div>
+<span class="status">Kamper na terenie toru</span>
+</div>
+<div class="grid"><article class="card"><h3>Kamper i nocleg</h3><p><strong>15 € / noc</strong></p><p>Nocowanie na terenie toru: tak.</p><p>Teren ogrodzony.</p><p class="muted">Cena postoju bez nocowania: brak informacji.</p></article><article class="card"><h3>Motocykl na noc</h3><p class="muted">Brak informacji.</p></article><article class="card"><h3>Trening</h3><p><strong>35 € / dzień</strong></p></article><article class="card"><h3>Ubezpieczenie</h3><p><strong>20 €</strong></p><p>Jeśli nie macie własnego ubezpieczenia lub licencji.</p><p>Trening + ubezpieczenie: <strong>55 €</strong></p></article><article class="card"><h3>Dostępność i godziny</h3><p>Grudzień i styczeń: tylko asfalt, off-road niedostępny.</p><p class="muted">Godziny i czas sesji: brak informacji.</p></article><article class="card">
+<h3>Kontakt</h3>
+<p><strong>Instagram:</strong><br/><a href="https://www.instagram.com/circuitoalbaida" rel="noopener" target="_blank">@circuitoalbaida ↗</a></p>
+<p><strong>Telefon:</strong><br/><a href="tel:+34667508669">+34 667 50 86 69</a></p>
+</article></div>
+<div class="notes"><h3>Do ustalenia</h3><ul><li>Przechowanie motocykla na noc.</li><li>Cena postoju bez nocowania.</li><li>Godziny i dostępność w planowanym terminie.</li></ul></div>
+</section>
+<section aria-labelledby="tab-yepes" class="track-panel" hidden="" id="panel-yepes" role="tabpanel">
+<div class="track-head">
+<div>
+<h2>Yepes</h2>
 
-    <section class="track-panel" id="panel-yepes" role="tabpanel" aria-labelledby="tab-yepes" hidden>
-      <div class="track-head">
-        <div>
-          <h2>Yepes</h2>
-          <p class="track-subtitle">Parking kampera na terenie obiektu</p>
-          <a class="contact" href="tel:+34649208456">+34 649 20 84 56</a>
-        </div>
-        <span class="status">Kamper na terenie toru</span>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <h3>Kontakt</h3>
-          <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/circuitoyepesmotor" target="_blank" rel="noopener">@circuitoyepesmotor ↗</a></p>
-          <p><strong>Telefon:</strong><br><a href="tel:+34649208456">+34 649 20 84 56</a></p>
-        </article>
-        <article class="card">
-          <h3>Kamper i parking</h3>
-          <p><strong>20 € / dzień</strong></p>
-          <p>Parking kampera na zamkniętym terenie toru jest potwierdzony.</p>
-        </article>
-        <article class="card">
-          <h3>Trening</h3>
-          <p><strong>50 € / dzień</strong></p>
-          <p class="muted">Czas trwania sesji nie został jeszcze potwierdzony.</p>
-        </article>
-        <article class="card">
-          <h3>Ubezpieczenie</h3>
-          <p><strong>Ubezpieczenie: 20 €</strong></p>
-          <p><strong>Łącznie: 70 € / dzień</strong> z ubezpieczeniem.</p>
-        </article>
-      </div>
-      <div class="notes">
-        <h3>Do ustalenia</h3>
-        <ul><li>Czy można nocować w kamperze na parkingu?</li><li>Czy można zostawić motocykl na noc?</li><li>Godziny i czas trwania treningów.</li></ul>
-      </div>
-    </section>
 
-    <section class="track-panel" id="panel-fortuna" role="tabpanel" aria-labelledby="tab-fortuna" hidden>
-      <div class="track-head">
-        <div>
-          <h2>Fortuna</h2>
-          <p class="track-subtitle">Nocleg kamperem na prywatnej działce obok toru</p>
-          <a class="contact" href="https://wa.me/34653790002" target="_blank" rel="noopener">WhatsApp: +34 653 79 00 02 ↗</a>
-        </div>
-        <span class="status">Bezpłatny nocleg kampera</span>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <h3>Kontakt</h3>
-          <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/circuito_fortunamotorsport" target="_blank" rel="noopener">@circuito_fortunamotorsport ↗</a></p>
-          <p><strong>Telefon / WhatsApp:</strong><br><a href="tel:+34653790002">+34 653 79 00 02</a></p>
-          <p class="muted">Właścicielka rekomenduje WhatsApp jako najszybszą formę kontaktu.</p>
-        </article>
-        <article class="card">
-          <h3>Kamper i nocleg</h3>
-          <p><strong>Bezpłatnie</strong></p>
-          <p>Kamper można zaparkować na prywatnym terenie właścicielki, tuż poza torem. Nie można nocować wewnątrz toru.</p>
-          <p>Właścicielka mieszka na terenie obiektu.</p>
-        </article>
-        <article class="card">
-          <h3>Motocykl na noc</h3>
-          <p><strong>Dolne boksy: bezpłatnie</strong></p>
-          <p>Boksy są otwarte, nie są zamykane.</p>
-          <p><strong>Zamykany garaż: 5 € / noc</strong></p>
-        </article>
-        <article class="card">
-          <h3>Trening i godziny</h3>
-          <p>Informacje o treningach, układzie toru i godzinach otwarcia są publikowane co tydzień na Instagramie.</p>
-          <p class="muted">Brak stałego cennika w otrzymanej wiadomości.</p>
-        </article>
-      </div>
-      <div class="notes">
-        <h3>Wiadomość od właścicielki</h3>
-        <p>Można rozbić obóz na jej prywatnej działce obok toru bez opłat. Motocykl można zostawić w dolnych boksach bezpłatnie albo skorzystać z zamykanego garażu za 5 € za noc.</p>
-        <p><strong>Do ustalenia:</strong> potwierdzić harmonogram, cenę treningów i dostępność w planowanym terminie.</p>
-      </div>
-    </section>
+</div>
+<span class="status">Kamper na terenie toru</span>
+</div>
+<div class="grid"><article class="card"><h3>Kamper i nocleg</h3><p><strong>20 € / dzień</strong></p><p>Parking na zamkniętym terenie toru: potwierdzony.</p><p class="muted">Nocowanie w kamperze: do potwierdzenia.</p></article><article class="card"><h3>Motocykl na noc</h3><p class="muted">Brak informacji.</p></article><article class="card"><h3>Trening</h3><p><strong>50 € / dzień</strong></p></article><article class="card"><h3>Ubezpieczenie</h3><p><strong>20 €</strong></p><p class="muted">Warunki i okres ważności: brak informacji.</p><p>Trening + ubezpieczenie: <strong>70 €</strong></p></article><article class="card"><h3>Dostępność i godziny</h3><p class="muted">Godziny, czas sesji i dostępność toru: brak informacji.</p></article><article class="card">
+<h3>Kontakt</h3>
+<p><strong>Instagram:</strong><br/><a href="https://www.instagram.com/circuitoyepesmotor" rel="noopener" target="_blank">@circuitoyepesmotor ↗</a></p>
+<p><strong>Telefon:</strong><br/><a href="tel:+34649208456">+34 649 20 84 56</a></p>
+</article></div>
+<div class="notes"><h3>Do ustalenia</h3><ul><li>Nocowanie w kamperze.</li><li>Przechowanie motocykla na noc.</li><li>Godziny, czas sesji i dostępność.</li><li>Warunki ubezpieczenia.</li></ul></div>
+</section>
+<section aria-labelledby="tab-fortuna" class="track-panel" hidden="" id="panel-fortuna" role="tabpanel">
+<div class="track-head">
+<div>
+<h2>Fortuna</h2>
 
-    <section class="track-panel" id="panel-mir" role="tabpanel" aria-labelledby="tab-mir" hidden>
-      <div class="track-head">
-        <div>
-          <h2>Mir Racing</h2>
-          <p class="track-subtitle">Oczekuje na uzupełnienie informacji</p>
-          <a class="contact" href="https://www.instagram.com/mirracingcircuit" target="_blank" rel="noopener">Instagram: @mirracingcircuit ↗</a>
-        </div>
-        <span class="status warning">Brak informacji</span>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <h3>Kontakt</h3>
-          <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/mirracingcircuit" target="_blank" rel="noopener">@mirracingcircuit ↗</a></p>
-          <p class="muted">Numer telefonu nie został podany.</p>
-        </article>
-        <article class="card">
-          <h3>Kamper i nocleg</h3>
-          <p class="muted">Brak informacji o możliwości nocowania kamperem i cenie postoju.</p>
-        </article>
-        <article class="card">
-          <h3>Trening i ubezpieczenie</h3>
-          <p class="muted">Brak informacji o cenach treningów i wymaganym ubezpieczeniu.</p>
-        </article>
-        <article class="card">
-          <h3>Motocykl</h3>
-          <p class="muted">Brak informacji o możliwości pozostawienia motocykla na noc.</p>
-        </article>
-      </div>
-      <div class="notes">
-        <h3>Do ustalenia</h3>
-        <ul><li>Możliwość nocowania kamperem i koszt postoju.</li><li>Czy parking jest ogrodzony lub strzeżony.</li><li>Ceny treningów i ubezpieczenia.</li><li>Możliwość przechowania motocykla na noc.</li></ul>
-      </div>
-    </section>
 
-    <section class="track-panel" style="margin-top:18px">
-      <h2 style="font-size:1.25rem">Porównanie kosztu postoju kampera</h2>
-      <table class="cost-table">
-        <thead><tr><th>Tor</th><th>Stawka</th><th>2 noce / dni</th><th>3 noce / dni</th></tr></thead>
-        <tbody>
-          <tr><td>Albaida</td><td>15 € / noc</td><td>30 €</td><td>45 €</td></tr>
-          <tr><td>Yepes</td><td>20 € / dzień</td><td>40 €</td><td>60 €</td></tr>
-          <tr><td>Fortuna</td><td>Bezpłatnie</td><td>0 €</td><td>0 €</td></tr>
-          <tr><td>Mir Racing</td><td>Brak danych</td><td>—</td><td>—</td></tr>
-        </tbody>
-      </table>
-      <p class="muted" style="font-size:.85rem">Porównanie nie obejmuje treningów, ubezpieczenia ani ewentualnego garażu. Albaida podaje stawkę za noc, a Yepes za dzień.</p>
-    </section>
+</div>
+<span class="status">Bezpłatny nocleg kampera</span>
+</div>
+<div class="grid"><article class="card"><h3>Kamper i nocleg</h3><p><strong>Bezpłatnie</strong></p><p>Nocowanie na prywatnej działce właścicielki obok toru. Właścicielka mieszka na terenie obiektu.</p><p>Nocowanie wewnątrz toru: niedozwolone.</p><p class="muted">Ogrodzenie działki: brak informacji.</p></article><article class="card"><h3>Motocykl na noc</h3><p><strong>Otwarte dolne boksy: bezpłatnie</strong></p><p><strong>Zamykany garaż: 5 € / noc</strong></p></article><article class="card"><h3>Trening</h3><p class="muted">Brak informacji.</p></article><article class="card"><h3>Ubezpieczenie</h3><p class="muted">Brak informacji.</p></article><article class="card"><h3>Dostępność i godziny</h3><p>Godziny, treningi i układ toru publikowane co tydzień na Instagramie.</p><p class="muted">Dostępność w planowanym terminie: do potwierdzenia.</p></article><article class="card">
+<h3>Kontakt</h3>
+<p><strong>Instagram:</strong><br/><a href="https://www.instagram.com/circuito_fortunamotorsport" rel="noopener" target="_blank">@circuito_fortunamotorsport ↗</a></p>
+<p><strong>Telefon / WhatsApp:</strong><br/><a href="tel:+34653790002">+34 653 79 00 02</a></p>
+<p class="muted">Właścicielka rekomenduje WhatsApp jako najszybszą formę kontaktu.</p>
+<p><a href="https://wa.me/34653790002" rel="noopener" target="_blank">Napisz na WhatsApp ↗</a></p></article></div>
+<div class="notes"><h3>Do ustalenia</h3><ul><li>Cena treningu i ubezpieczenia.</li><li>Harmonogram i dostępność w planowanym terminie.</li><li>Ogrodzenie działki.</li></ul></div>
+</section>
+<section aria-labelledby="tab-mir" class="track-panel" hidden="" id="panel-mir" role="tabpanel">
+<div class="track-head">
+<div>
+<h2>Mir Racing</h2>
 
-    <footer>
+
+</div>
+<span class="status warning">Brak informacji</span>
+</div>
+<div class="grid"><article class="card"><h3>Kamper i nocleg</h3><p class="muted">Brak informacji.</p></article><article class="card"><h3>Motocykl na noc</h3><p class="muted">Brak informacji.</p></article><article class="card"><h3>Trening</h3><p class="muted">Brak informacji.</p></article><article class="card"><h3>Ubezpieczenie</h3><p class="muted">Brak informacji.</p></article><article class="card"><h3>Dostępność i godziny</h3><p class="muted">Brak informacji.</p></article><article class="card">
+<h3>Kontakt</h3>
+<p><strong>Instagram:</strong><br/><a href="https://www.instagram.com/mirracingcircuit" rel="noopener" target="_blank">@mirracingcircuit ↗</a></p>
+<p class="muted">Numer telefonu nie został podany.</p>
+</article></div>
+<div class="notes"><h3>Do ustalenia</h3><ul><li>Parking, nocowanie i zabezpieczenie terenu.</li><li>Przechowanie motocykla.</li><li>Cena treningu i ubezpieczenia.</li><li>Godziny i dostępność.</li><li>Numer telefonu.</li></ul></div>
+</section>
+<section class="track-panel" style="margin-top:18px">
+<h2 style="font-size:1.25rem">Porównanie kosztu postoju kampera</h2>
+<table class="cost-table">
+<thead><tr><th>Tor</th><th>Stawka</th><th>2 noce / dni</th><th>3 noce / dni</th></tr></thead>
+<tbody>
+<tr><td>Albaida</td><td>15 € / noc</td><td>30 €</td><td>45 €</td></tr>
+<tr><td>Yepes</td><td>20 € / dzień</td><td>40 €</td><td>60 €</td></tr>
+<tr><td>Fortuna</td><td>Bezpłatnie</td><td>0 €</td><td>0 €</td></tr>
+<tr><td>Mir Racing</td><td>Brak danych</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="muted" style="font-size:.85rem">Porównanie nie obejmuje treningów, ubezpieczenia ani ewentualnego garażu. Albaida podaje stawkę za noc, a Yepes za dzień.</p>
+</section>
+<footer>
       Zestawienie na podstawie wiadomości otrzymanych od torów. Przed wyjazdem potwierdź aktualne ceny, dostępność i zasady na konkretny termin.
     </footer>
-  </main>
-
-  <script>
+</main>
+<script>
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     const panels = [...document.querySelectorAll('[role="tabpanel"]')];
 
