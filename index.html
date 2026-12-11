@@ -109,7 +109,7 @@
 <button aria-controls="panel-albaida" aria-selected="true" class="tab" id="tab-albaida" role="tab">Albaida</button>
 <button aria-controls="panel-yepes" aria-selected="false" class="tab" id="tab-yepes" role="tab">Yepes</button>
 <button aria-controls="panel-fortuna" aria-selected="false" class="tab" id="tab-fortuna" role="tab">Fortuna</button>
-<button aria-controls="panel-mir" aria-selected="false" class="tab" id="tab-mir" role="tab">Mir Racing</button>
+<button aria-controls="panel-mir" aria-selected="false" class="tab" id="tab-mir" role="tab">Mir</button>
 </nav>
 <section aria-labelledby="tab-albaida" class="track-panel" id="panel-albaida" role="tabpanel">
 <div class="track-head">
@@ -141,7 +141,7 @@
 <p><strong>Instagram:</strong><br/><a href="https://www.instagram.com/circuitoyepesmotor" rel="noopener" target="_blank">@circuitoyepesmotor ↗</a></p>
 <p><strong>Telefon:</strong><br/><a href="tel:+34649208456">+34 649 20 84 56</a></p>
 </article></div>
-<div class="notes"><h3>Do ustalenia</h3><ul><li>Godziny, czas sesji i dostępność.</li><li>Warunki ubezpieczenia.</li></ul></div>
+<div class="notes"><h3>Do ustalenia</h3><ul><li>Nocowanie w kamperze.</li><li>Przechowanie motocykla na noc.</li><li>Godziny, czas sesji i dostępność.</li><li>Warunki ubezpieczenia.</li></ul></div>
 </section>
 <section aria-labelledby="tab-fortuna" class="track-panel" hidden="" id="panel-fortuna" role="tabpanel">
 <div class="track-head">
@@ -163,7 +163,7 @@
 <section aria-labelledby="tab-mir" class="track-panel" hidden="" id="panel-mir" role="tabpanel">
 <div class="track-head">
 <div>
-<h2>Mir Racing</h2>
+<h2>Mir</h2>
 
 
 </div>
@@ -184,7 +184,7 @@
 <tr><td>Albaida</td><td>15 € / noc</td><td>30 €</td><td>45 €</td></tr>
 <tr><td>Yepes</td><td>20 € / dzień</td><td>40 €</td><td>60 €</td></tr>
 <tr><td>Fortuna</td><td>Bezpłatnie</td><td>0 €</td><td>0 €</td></tr>
-<tr><td>Mir Racing</td><td>Brak danych</td><td>—</td><td>—</td></tr>
+<tr><td>Mir</td><td>Brak danych</td><td>—</td><td>—</td></tr>
 </tbody>
 </table>
 <p class="muted" style="font-size:.85rem">Porównanie nie obejmuje treningów, ubezpieczenia ani ewentualnego garażu. Albaida podaje stawkę za noc, a Yepes za dzień.</p>
@@ -197,12 +197,30 @@
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     const panels = [...document.querySelectorAll('[role="tabpanel"]')];
 
-    function activateTab(tab, moveFocus = false) {
+    function trackName(tab) {
+      return tab.textContent.trim().toLowerCase().replace(/\s+/g, '-');
+    }
+
+    function activateTab(tab, moveFocus = false, updateUrl = true) {
       const panelId = tab.getAttribute('aria-controls');
       tabs.forEach(item => item.setAttribute('aria-selected', String(item === tab)));
       panels.forEach(panel => panel.hidden = panel.id !== panelId);
       if (moveFocus) tab.focus();
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('tor', trackName(tab));
+        if (url.href !== window.location.href) history.pushState(null, '', url);
+      }
     }
+
+    function restoreTab() {
+      const name = new URLSearchParams(window.location.search).get('tor');
+      const tab = tabs.find(item => trackName(item) === name?.trim().toLowerCase().replace(/\s+/g, '-')) || tabs[0];
+      activateTab(tab, false, false);
+    }
+
+    restoreTab();
+    window.addEventListener('popstate', restoreTab);
 
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activateTab(tab));
