@@ -1,0 +1,40 @@
+nazwa: Albaida
+status: Kamper na terenie toru
+ostrzezenie: false
+kamper:
+  informacje:
+  - tekst: 'Nocowanie na terenie toru: tak.'
+  - tekst: Teren ogrodzony.
+  - tekst: 'Cena postoju bez nocowania: brak informacji.'
+    brak: true
+  cena: 15
+  jednostka: noc
+motocykl: null
+trening:
+  informacje:
+  - tekst: 35 € / dzień
+    wyroznienie: true
+ubezpieczenie:
+  informacje:
+  - tekst: 20 €
+    wyroznienie: true
+  - tekst: Jeśli nie macie własnego ubezpieczenia lub licencji.
+  - tekst: 'Trening + ubezpieczenie: 55 €'
+    wyroznienie: true
+dostepnosc:
+  informacje:
+  - tekst: 'Grudzień i styczeń: tylko asfalt, off-road niedostępny.'
+  - tekst: 'Godziny i czas sesji: brak informacji.'
+    brak: true
+kontakt:
+  informacje:
+  - tekst: '@circuitoalbaida ↗'
+    link: https://www.instagram.com/circuitoalbaida
+    etykieta: 'Instagram:'
+  - tekst: +34 667 50 86 69
+    link: tel:+34667508669
+    etykieta: 'Telefon:'
+do_ustalenia:
+- Przechowanie motocykla na noc.
+- Cena postoju bez nocowania.
+- Godziny i dostępność w planowanym terminie.

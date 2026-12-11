@@ -1,0 +1,24 @@
+nazwa: Mir
+status: Brak informacji
+ostrzezenie: true
+kamper:
+  informacje: []
+  cena: null
+  jednostka: null
+motocykl: null
+trening: null
+ubezpieczenie: null
+dostepnosc: null
+kontakt:
+  informacje:
+  - tekst: '@mirracingcircuit ↗'
+    link: https://www.instagram.com/mirracingcircuit
+    etykieta: 'Instagram:'
+  - tekst: Numer telefonu nie został podany.
+    brak: true
+do_ustalenia:
+- Parking, nocowanie i zabezpieczenie terenu.
+- Przechowanie motocykla.
+- Cena treningu i ubezpieczenia.
+- Godziny i dostępność.
+- Numer telefonu.
