@@ -3,38 +3,38 @@ status: Kamper na terenie toru
 ostrzezenie: false
 kamper:
   informacje:
-  - tekst: 'Parking na zamkniętym terenie toru: potwierdzony.'
-  - tekst: 'Nocowanie w kamperze: do potwierdzenia.'
-    brak: true
+    - tekst: 'Parking na zamkniętym terenie toru: potwierdzony.'
+    - tekst: 'Nocowanie w kamperze: do potwierdzenia.'
+      brak: true
   cena: 20
   jednostka: dzień
 motocykl: null
 trening:
   informacje:
-  - tekst: 50 € / dzień
-    wyroznienie: true
+    - tekst: 50 € / dzień
+      wyroznienie: true
 ubezpieczenie:
   informacje:
-  - tekst: 20 €
-    wyroznienie: true
-  - tekst: 'Warunki i okres ważności: brak informacji.'
-    brak: true
-  - tekst: 'Trening + ubezpieczenie: 70 €'
-    wyroznienie: true
+    - tekst: 20 €
+      wyroznienie: true
+    - tekst: 'Warunki i okres ważności: brak informacji.'
+      brak: true
+    - tekst: 'Trening + ubezpieczenie: 70 €'
+      wyroznienie: true
 dostepnosc:
   informacje:
-  - tekst: 'Godziny, czas sesji i dostępność toru: brak informacji.'
-    brak: true
+    - tekst: 'Godziny, czas sesji i dostępność toru: brak informacji.'
+      brak: true
 kontakt:
   informacje:
-  - tekst: '@circuitoyepesmotor ↗'
-    link: https://www.instagram.com/circuitoyepesmotor
-    etykieta: 'Instagram:'
-  - tekst: +34 649 20 84 56
-    link: tel:+34649208456
-    etykieta: 'Telefon:'
+    - tekst: '@circuitoyepesmotor ↗'
+      link: https://www.instagram.com/circuitoyepesmotor
+      etykieta: 'Instagram:'
+    - tekst: +34 649 20 84 56
+      link: tel:+34649208456
+      etykieta: 'Telefon:'
 do_ustalenia:
-- Nocowanie w kamperze.
-- Przechowanie motocykla na noc.
-- Godziny, czas sesji i dostępność.
-- Warunki ubezpieczenia.
+  - Nocowanie w kamperze.
+  - Przechowanie motocykla na noc.
+  - Godziny, czas sesji i dostępność.
+  - Warunki ubezpieczenia.

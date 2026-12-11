@@ -1,29 +1,207 @@
-const categories = {kamper:'Kamper i nocleg',motocykl:'Motocykl na noc',trening:'Trening',ubezpieczenie:'Ubezpieczenie',dostepnosc:'Dostępność i godziny',kontakt:'Kontakt'};
-const nav = document.querySelector('.tabs'), panel = document.querySelector('#track');
-const el = (tag, text, cls) => {const e=document.createElement(tag); if(text!=null)e.textContent=text; if(cls)e.className=cls; return e;};
-const load = async path => {const r=await fetch(path); if(!r.ok)throw Error(path+': '+r.status); return jsyaml.load(await r.text());};
-const rate = k => k?.cena == null ? 'Brak danych' : k.cena===0 ? 'Bezpłatnie' : `${k.cena} € / ${k.jednostka}`;
-async function init(){
- const ids=await load('tracks/index.yaml');
- const tracks=await Promise.all(ids.map(async id=>({...await load(`tracks/${id}.yaml`),id})));
- if(!tracks.length)throw Error('Brak torów');
- const tabs=tracks.map(t=>{const b=el('button',t.nazwa,'tab'); b.id=`tab-${t.id}`; b.setAttribute('role','tab'); b.setAttribute('aria-controls','track'); nav.append(b); return b;});
- function render(t){
-  panel.replaceChildren(); panel.setAttribute('aria-labelledby',`tab-${t.id}`);
-  const head=el('div',null,'track-head'); head.append(el('h2',t.nazwa),el('span',t.status,'status'+(t.ostrzezenie?' warning':''))); panel.append(head);
-  const grid=el('div',null,'grid');
-  for(const [key,title] of Object.entries(categories)){
-   const card=el('article',null,'card'); card.append(el('h3',title)); const data=t[key];
-   if(key==='kamper' && data?.cena!=null){const p=el('p');p.append(el('strong',rate(data)));card.append(p);}
-   for(const row of data?.informacje??[]){const p=el('p',null,row.brak?'muted':null); if(row.link){if(row.etykieta)p.append(el('strong',row.etykieta),el('br')); const a=el('a',row.tekst); if(/^(https:\/\/|tel:)/.test(row.link)){a.href=row.link;if(row.link.startsWith('https:')){a.target='_blank';a.rel='noopener';}}p.append(a);}else if(row.wyroznienie)p.append(el('strong',row.tekst));else p.textContent=row.tekst;card.append(p);}
-   if(card.children.length===1)card.append(el('p','Brak informacji.','muted'));grid.append(card);
-  }panel.append(grid);
-  const notes=el('div',null,'notes'), ul=el('ul');notes.append(el('h3','Do ustalenia'));for(const n of t.do_ustalenia??[])ul.append(el('li',n));if(ul.children.length)notes.append(ul);else notes.append(el('p','Brak dodatkowych informacji do ustalenia.'));panel.append(notes);
- }
- function activate(i,update=false,focus=false){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;});render(tracks[i]);if(focus)tabs[i].focus();if(update){const url=new URL(location.href);url.searchParams.set('tor',tracks[i].id);if(url.href!==location.href)history.pushState(null,'',url);}}
- function restore(){const id=new URLSearchParams(location.search).get('tor')?.trim().toLowerCase();activate(Math.max(0,tracks.findIndex(t=>t.id===id)));}
- tabs.forEach((b,i)=>{b.onclick=()=>activate(i,true);b.onkeydown=e=>{let j;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();activate(j,true,true);};});
- const tbody=document.querySelector('.cost-table tbody');for(const t of tracks){const tr=el('tr');const k=t.kamper;for(const value of [t.nazwa,rate(k),...([2,3].map(n=>k?.cena==null?'—':`${n*k.cena} €`))])tr.append(el('td',value));tbody.append(tr);}
- restore();window.addEventListener('popstate',restore);
+const categories = {
+  kamper: 'Kamper i nocleg',
+  motocykl: 'Motocykl na noc',
+  trening: 'Trening',
+  ubezpieczenie: 'Ubezpieczenie',
+  dostepnosc: 'Dostępność i godziny',
+  kontakt: 'Kontakt',
+};
+
+const navigation = document.querySelector('.tabs');
+const panel = document.querySelector('#track');
+
+function createElement(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text != null) element.textContent = text;
+  if (className) element.className = className;
+  return element;
 }
-init().catch(e=>{panel.textContent='Nie udało się wczytać danych. Uruchom stronę przez serwer HTTP i sprawdź pliki YAML.';console.error(e);});
+
+async function loadYaml(path) {
+  const response = await fetch(path);
+  if (!response.ok) {
+    throw new Error(`${path}: ${response.status}`);
+  }
+  return jsyaml.load(await response.text());
+}
+
+function formatRate(parking) {
+  if (parking?.cena == null) return 'Brak danych';
+  if (parking.cena === 0) return 'Bezpłatnie';
+  return `${parking.cena} € / ${parking.jednostka}`;
+}
+
+function renderInformation(info) {
+  const paragraph = createElement('p', null, info.brak ? 'muted' : null);
+
+  if (info.link) {
+    if (info.etykieta) {
+      paragraph.append(createElement('strong', info.etykieta), createElement('br'));
+    }
+    const link = createElement('a', info.tekst);
+    if (/^(https:\/\/|tel:)/.test(info.link)) {
+      link.href = info.link;
+      if (info.link.startsWith('https:')) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+    }
+    paragraph.append(link);
+  } else if (info.wyroznienie) {
+    paragraph.append(createElement('strong', info.tekst));
+  } else {
+    paragraph.textContent = info.tekst;
+  }
+
+  return paragraph;
+}
+
+function renderCard(key, title, data) {
+  const card = createElement('article', null, 'card');
+  card.append(createElement('h3', title));
+
+  if (key === 'kamper' && data?.cena != null) {
+    const paragraph = createElement('p');
+    paragraph.append(createElement('strong', formatRate(data)));
+    card.append(paragraph);
+  }
+
+  for (const info of data?.informacje ?? []) {
+    card.append(renderInformation(info));
+  }
+
+  if (card.children.length === 1) {
+    card.append(createElement('p', 'Brak informacji.', 'muted'));
+  }
+  return card;
+}
+
+function renderNotes(track) {
+  const notes = createElement('div', null, 'notes');
+  const list = createElement('ul');
+  notes.append(createElement('h3', 'Do ustalenia'));
+
+  for (const note of track.do_ustalenia ?? []) {
+    list.append(createElement('li', note));
+  }
+  if (list.children.length) {
+    notes.append(list);
+  } else {
+    notes.append(createElement('p', 'Brak dodatkowych informacji do ustalenia.'));
+  }
+  return notes;
+}
+
+function renderTrack(track) {
+  panel.replaceChildren();
+  panel.setAttribute('aria-labelledby', `tab-${track.id}`);
+
+  const header = createElement('div', null, 'track-head');
+  const statusClass = track.ostrzezenie ? 'status warning' : 'status';
+  header.append(
+    createElement('h2', track.nazwa),
+    createElement('span', track.status, statusClass),
+  );
+
+  const grid = createElement('div', null, 'grid');
+  for (const [key, title] of Object.entries(categories)) {
+    grid.append(renderCard(key, title, track[key]));
+  }
+
+  panel.append(header, grid, renderNotes(track));
+}
+
+function renderComparison(tracks) {
+  const tableBody = document.querySelector('.cost-table tbody');
+  for (const track of tracks) {
+    const row = createElement('tr');
+    const parking = track.kamper;
+    const totals = [2, 3].map((days) =>
+      parking?.cena == null ? '—' : `${days * parking.cena} €`,
+    );
+    for (const value of [track.nazwa, formatRate(parking), ...totals]) {
+      row.append(createElement('td', value));
+    }
+    tableBody.append(row);
+  }
+}
+
+function createTab(track) {
+  const button = createElement('button', track.nazwa, 'tab');
+  button.id = `tab-${track.id}`;
+  button.setAttribute('role', 'tab');
+  button.setAttribute('aria-controls', 'track');
+  navigation.append(button);
+  return button;
+}
+
+function initializeTabs(tracks) {
+  const tabs = tracks.map(createTab);
+
+  function activate(index, updateUrl = false, focus = false) {
+    tabs.forEach((button, tabIndex) => {
+      const selected = index === tabIndex;
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+    renderTrack(tracks[index]);
+    if (focus) tabs[index].focus();
+
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set('tor', tracks[index].id);
+      if (url.href !== location.href) {
+        history.pushState(null, '', url);
+      }
+    }
+  }
+
+  function restoreFromUrl() {
+    const id = new URLSearchParams(location.search).get('tor')?.trim().toLowerCase();
+    const index = tracks.findIndex((track) => track.id === id);
+    activate(Math.max(0, index));
+  }
+
+  tabs.forEach((button, index) => {
+    button.onclick = () => activate(index, true);
+    button.onkeydown = (event) => {
+      let nextIndex;
+      switch (event.key) {
+        case 'ArrowRight':
+          nextIndex = (index + 1) % tabs.length;
+          break;
+        case 'ArrowLeft':
+          nextIndex = (index + tabs.length - 1) % tabs.length;
+          break;
+        case 'Home':
+          nextIndex = 0;
+          break;
+        case 'End':
+          nextIndex = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      activate(nextIndex, true, true);
+    };
+  });
+
+  renderComparison(tracks);
+  restoreFromUrl();
+  window.addEventListener('popstate', restoreFromUrl);
+}
+
+async function init() {
+  const ids = await loadYaml('tracks.yaml');
+  const tracks = await Promise.all(
+    ids.map(async (id) => ({ ...await loadYaml(`${id}.yaml`), id })),
+  );
+  if (!tracks.length) throw new Error('Brak torów');
+  initializeTabs(tracks);
+}
+
+init().catch((error) => {
+  panel.textContent = 'Nie udało się wczytać danych. Uruchom stronę przez serwer HTTP i sprawdź pliki YAML.';
+  console.error(error);
+});

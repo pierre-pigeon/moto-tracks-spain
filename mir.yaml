@@ -11,14 +11,14 @@ ubezpieczenie: null
 dostepnosc: null
 kontakt:
   informacje:
-  - tekst: '@mirracingcircuit ↗'
-    link: https://www.instagram.com/mirracingcircuit
-    etykieta: 'Instagram:'
-  - tekst: Numer telefonu nie został podany.
-    brak: true
+    - tekst: '@mirracingcircuit ↗'
+      link: https://www.instagram.com/mirracingcircuit
+      etykieta: 'Instagram:'
+    - tekst: Numer telefonu nie został podany.
+      brak: true
 do_ustalenia:
-- Parking, nocowanie i zabezpieczenie terenu.
-- Przechowanie motocykla.
-- Cena treningu i ubezpieczenia.
-- Godziny i dostępność.
-- Numer telefonu.
+  - Parking, nocowanie i zabezpieczenie terenu.
+  - Przechowanie motocykla.
+  - Cena treningu i ubezpieczenia.
+  - Godziny i dostępność.
+  - Numer telefonu.

@@ -3,39 +3,39 @@ status: Bezpłatny nocleg kampera
 ostrzezenie: false
 kamper:
   informacje:
-  - tekst: Nocowanie na prywatnej działce właścicielki obok toru. Właścicielka mieszka na terenie obiektu.
-  - tekst: 'Nocowanie wewnątrz toru: niedozwolone.'
-  - tekst: 'Ogrodzenie działki: brak informacji.'
-    brak: true
+    - tekst: Nocowanie na prywatnej działce właścicielki obok toru. Właścicielka mieszka na terenie obiektu.
+    - tekst: 'Nocowanie wewnątrz toru: niedozwolone.'
+    - tekst: 'Ogrodzenie działki: brak informacji.'
+      brak: true
   cena: 0
   jednostka: noc
 motocykl:
   informacje:
-  - tekst: 'Otwarte dolne boksy: bezpłatnie'
-    wyroznienie: true
-  - tekst: 'Zamykany garaż: 5 € / noc'
-    wyroznienie: true
+    - tekst: 'Otwarte dolne boksy: bezpłatnie'
+      wyroznienie: true
+    - tekst: 'Zamykany garaż: 5 € / noc'
+      wyroznienie: true
 trening: null
 ubezpieczenie: null
 dostepnosc:
   informacje:
-  - tekst: Godziny, treningi i układ toru publikowane co tydzień na Instagramie.
-  - tekst: 'Dostępność w planowanym terminie: do potwierdzenia.'
-    brak: true
+    - tekst: Godziny, treningi i układ toru publikowane co tydzień na Instagramie.
+    - tekst: 'Dostępność w planowanym terminie: do potwierdzenia.'
+      brak: true
 kontakt:
   informacje:
-  - tekst: '@circuito_fortunamotorsport ↗'
-    link: https://www.instagram.com/circuito_fortunamotorsport
-    etykieta: 'Instagram:'
-  - tekst: +34 653 79 00 02
-    link: tel:+34653790002
-    etykieta: 'Telefon / WhatsApp:'
-  - tekst: Właścicielka rekomenduje WhatsApp jako najszybszą formę kontaktu.
-    brak: true
-  - tekst: Napisz na WhatsApp ↗
-    link: https://wa.me/34653790002
-    etykieta: null
+    - tekst: '@circuito_fortunamotorsport ↗'
+      link: https://www.instagram.com/circuito_fortunamotorsport
+      etykieta: 'Instagram:'
+    - tekst: +34 653 79 00 02
+      link: tel:+34653790002
+      etykieta: 'Telefon / WhatsApp:'
+    - tekst: Właścicielka rekomenduje WhatsApp jako najszybszą formę kontaktu.
+      brak: true
+    - tekst: Napisz na WhatsApp ↗
+      link: https://wa.me/34653790002
+      etykieta: null
 do_ustalenia:
-- Cena treningu i ubezpieczenia.
-- Harmonogram i dostępność w planowanym terminie.
-- Ogrodzenie działki.
+  - Cena treningu i ubezpieczenia.
+  - Harmonogram i dostępność w planowanym terminie.
+  - Ogrodzenie działki.
