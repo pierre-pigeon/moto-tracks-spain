@@ -1,14 +1,32 @@
 nazwa: Mir
-status: Brak informacji
-ostrzezenie: true
+status: Kamper na zamkniętym parkingu
+ostrzezenie: false
 kamper:
-  informacje: []
-  cena: null
-  jednostka: null
-motocykl: null
-trening: null
-ubezpieczenie: null
-dostepnosc: null
+  informacje:
+    - tekst: 'Nocowanie w kamperze: potwierdzone.'
+    - tekst: Parking ogrodzony i zamykany na noc.
+  cena: 25
+  jednostka: noc
+motocykl:
+  informacje:
+    - tekst: Można zostawić motocykl na zewnątrz kampera na zamkniętym parkingu.
+    - tekst: 'Ewentualna dodatkowa opłata: brak informacji.'
+      brak: true
+trening:
+  informacje:
+    - tekst: 45 € / dzień
+      wyroznienie: true
+    - tekst: Wcześniejsza rezerwacja miejsca na torze nie jest wymagana.
+ubezpieczenie:
+  informacje:
+    - tekst: 30 € / osoba
+      wyroznienie: true
+    - tekst: 'Okres ważności ubezpieczenia: brak informacji.'
+      brak: true
+dostepnosc:
+  informacje:
+    - tekst: Środa–niedziela, 9:00–18:00.
+    - tekst: Tor oczekuje potwierdzenia przyjazdu w celu ustalenia szczegółów.
 kontakt:
   informacje:
     - tekst: '@mirracingcircuit ↗'
@@ -17,10 +35,9 @@ kontakt:
     - tekst: Numer telefonu nie został podany.
       brak: true
 do_ustalenia:
-  - Parking, nocowanie i zabezpieczenie terenu.
-  - Przechowanie motocykla.
-  - Cena treningu i ubezpieczenia.
-  - Godziny i dostępność.
+  - Okres ważności ubezpieczenia.
+  - Ewentualna dodatkowa opłata za motocykl.
+  - Potwierdzenie terminu przyjazdu.
   - Numer telefonu.
 
 lokalizacja:
